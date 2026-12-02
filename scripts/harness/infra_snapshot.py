@@ -204,6 +204,10 @@ def snap_amplify():
     out = {}
     for a in apps:
         aid = a['appId']
+        # 운영 브랜치의 빌드 진행 상태(SUCCEED/RUNNING)는 push마다 바뀌는 상태값이다 — 설정이 아니다.
+        if isinstance(a.get('productionBranch'), dict):
+            a['productionBranch'].pop('status', None)
+            a['productionBranch'].pop('thumbnailUrl', None)
         entry = {'app': a}
         br = aws('amplify', 'list-branches', '--app-id', aid, allow_fail=True)
         entry['branches'] = [
