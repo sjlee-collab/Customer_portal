@@ -367,7 +367,7 @@
     "MemorySize": 128,
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_jwt-authorizer-role",
-    "Runtime": "nodejs22.x",
+    "Runtime": "nodejs24.x",
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
