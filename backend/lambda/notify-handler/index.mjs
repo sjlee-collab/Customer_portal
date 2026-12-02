@@ -206,13 +206,15 @@ async function handleLicenseExpiry(payload, results) {
     return `• ${head}${contractLine}\n   ${l.product_info}${qty}\n   *${kind.primary} ${hitDay}* 까지 7일${restLine}`;
   });
 
-  await sendSlack(
-    SLACK_WEBHOOK_COMMON, '#고객지원포탈-공통', null,
-    isEnd ? 'license_expiry' : 'license_renewal',
-    `${kind.header} — ${target} 기준 ${licenses.length}건`,
-    lines.join('\n'),
-    results, isTest
-  );
+  const evtType = isEnd ? 'license_expiry' : 'license_renewal';
+  const header  = `${kind.header} — ${target} 기준 ${licenses.length}건`;
+  const body    = lines.join('\n');
+  await sendSlack(SLACK_WEBHOOK_COMMON, '#고객지원포탈-공통', null, evtType, header, body, results, isTest);
+  // 만료·갱신은 영업이 챙길 일이라 영업 채널에도 같은 내용을 보낸다(2026-12-02). 메시지에 담당영업
+  // 이름이 이미 들어 있다. 테스트면 sendSlack이 두 통 모두 테스트 채널로 돌린다(원래 대상 표기).
+  if (SLACK_WEBHOOK_SALES) {
+    await sendSlack(SLACK_WEBHOOK_SALES, '#영업-슬랙채널', null, evtType, header, body, results, isTest);
+  }
 }
 
 // 영업이 대리 등록한 건 — 카테고리와 무관하게 영업 채널 대상.
