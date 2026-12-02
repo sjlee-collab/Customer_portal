@@ -36,8 +36,7 @@
       "name": "Customer_portal",
       "platform": "WEB",
       "productionBranch": {
-        "branchName": "main",
-        "status": "SUCCEED"
+        "branchName": "main"
       },
       "repository": "https://github.com/sjlee-collab/Customer_portal",
       "repositoryCloneMethod": "TOKEN",
@@ -116,8 +115,7 @@
       "name": "Customer_portal_DEV",
       "platform": "WEB",
       "productionBranch": {
-        "branchName": "dev",
-        "status": "SUCCEED"
+        "branchName": "dev"
       },
       "repository": "https://github.com/sjlee-collab/Customer_portal",
       "repositoryCloneMethod": "TOKEN",

@@ -30,9 +30,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/service-role/customer-portal_slack_status_change-role-qwrqoeqq",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -153,9 +150,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_dev-vpc-role",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -227,9 +221,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/service-role/customer_portal_data-api-role-vcnec06f",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -315,9 +306,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_dev-vpc-role",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -380,9 +368,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_jwt-authorizer-role",
     "Runtime": "nodejs22.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:499184cc22861bf242d649538cd9643369901c319b3a13ee104b5d2d15ec9d43"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -439,10 +424,7 @@
     "MemorySize": 128,
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_dev-basic-role",
-    "Runtime": "nodejs22.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:499184cc22861bf242d649538cd9643369901c319b3a13ee104b5d2d15ec9d43"
-    },
+    "Runtime": "nodejs24.x",
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -502,9 +484,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/service-role/customer_portal_notify-handler-role-l4ufyocd",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -569,9 +548,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_dev-basic-role",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -635,9 +611,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/service-role/customer_portal_data-api-role-vcnec06f",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -717,9 +690,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_dev-vpc-role",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -794,9 +764,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/service-role/customer_portal_send-email-role-snp1l1l6",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -866,9 +833,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_dev-basic-role",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -928,9 +892,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/service-role/customer_portal_storage-api-role-ca1qrvju",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:3f2695d917b249350567df30dd784ee6b9547bbdb635b4c188153c39b5347c8b"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"
@@ -1019,9 +980,6 @@
     "PackageType": "Zip",
     "Role": "arn:aws:iam::605163667429:role/customer_portal_dev-basic-role",
     "Runtime": "nodejs24.x",
-    "RuntimeVersionConfig": {
-      "RuntimeVersionArn": "arn:aws:lambda:ap-northeast-2::runtime:b4034471676cabadeaaeee03f72c70e7e9a9914ab759044dc004efc746ce9a96"
-    },
     "SnapStart": {
       "ApplyOn": "None",
       "OptimizationStatus": "Off"

@@ -75,6 +75,9 @@ VOLATILE = {
     'webhookCreateTime', 'webhookUpdateTime', 'LastDeploymentStatusMessage',
     # 역할이 '마지막으로 쓰인 시각'은 설정이 아니라 사용 흔적이라 돌릴 때마다 바뀐다.
     'RoleLastUsed',
+    # Lambda가 런타임 마이너 패치를 자동 적용할 때마다 바뀌는 값 — 사람이 바꾼 설정이 아니다.
+    # 남겨 두면 AWS 패치 날마다 '인프라 변경' 헛경보가 난다. 런타임 자체(Runtime)는 남긴다.
+    'RuntimeVersionConfig',
 }
 
 errors = []
@@ -201,6 +204,10 @@ def snap_amplify():
     out = {}
     for a in apps:
         aid = a['appId']
+        # 운영 브랜치의 빌드 진행 상태(SUCCEED/RUNNING)는 push마다 바뀌는 상태값이다 — 설정이 아니다.
+        if isinstance(a.get('productionBranch'), dict):
+            a['productionBranch'].pop('status', None)
+            a['productionBranch'].pop('thumbnailUrl', None)
         entry = {'app': a}
         br = aws('amplify', 'list-branches', '--app-id', aid, allow_fail=True)
         entry['branches'] = [
