@@ -32,7 +32,8 @@ def run():
         today = kst_today()
         yst = (today - datetime.timedelta(days=1)).isoformat()
         d7 = (today + datetime.timedelta(days=7)).isoformat()
-        co = dpost('companies', {'name': tname('배치 회사'), 'status': 'active'})['body']['id']
+        co_name = tname('배치 회사')
+        co = dpost('companies', {'name': co_name, 'status': 'active'})['body']['id']
         u = dpost('users', {'email': temail('batchT'), 'name': tname('배치고객'), 'role': 'customer',
                             'company_id': co, 'is_active': True})['body']['id']
         created['companies'].append(co); created['users'].append(u)
@@ -81,6 +82,7 @@ def run():
                                          'product_info': tname('Tableau'), 'license_type': 'Creator',
                                          'quantity': 5, 'status': '활성', 'end_date': d7}, role='admin')['body']['id']
         created['licenses'].append(lic)
+        t0 = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         r = batch('license_expiry_notice', only_test=True, date=d7)
         t.check('license_expiry_notice 200', r.get('status') == 200, 'status=%s body=%s' % (r.get('status'), r.get('body')))
         # 라이선스 알림은 ticket_id가 없어 알림행 판정 불가 — 대신 배치의 집계 응답으로 단언.
@@ -90,6 +92,17 @@ def run():
                 'expiring=%s body=%s' % (body.get('expiring'), body))
         t.check('라이선스 배치: targetDate 반영', body.get('targetDate') == d7,
                 'targetDate=%s 기대=%s' % (body.get('targetDate'), d7))
+        # 채널 — 공통 + 영업 두 곳(2026-12-02). 예전엔 집계 건수만 봐서 채널이 빠져도 통과했다.
+        # 라이선스 알림은 ticket_id가 없어 시각 하한 + 본문의 회사명으로 이 실행의 행만 고른다.
+        # only_test라 두 통 모두 테스트 채널행(is_test)이어야 한다 — 실 채널로 새면 실패.
+        logs = dget('log_notification', {'select': 'recipient,is_test,content',
+                                         'event_type': 'eq.license_expiry', 'created_at': 'gte.' + t0,
+                                         'limit': '200'}, role='admin').get('body') or []
+        mine = [x for x in logs if co_name in (x.get('content') or '')]
+        recips = sorted({x.get('recipient') for x in mine})
+        t.check('라이선스 알림: 공통 채널 대상', '#고객지원포탈-공통' in recips, 'recipients=%s' % recips)
+        t.check('라이선스 알림: 영업 채널 대상', '#영업-슬랙채널' in recips, 'recipients=%s' % recips)
+        t.all_of('라이선스 알림: 전부 테스트 표시(실 채널 미발송)', mine, lambda x: x.get('is_test') is True, min_n=2)
     finally:
         for x in created['tickets']:
             if len(dget('tickets', {'select': 'id', 'id': 'eq.' + x}, role='admin').get('body') or []):
