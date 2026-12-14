@@ -158,7 +158,7 @@
   아무도 몰랐다. 지금은 원격 ref를 직접 민다: `git push origin <main SHA>:refs/heads/<대상>`.
   서버가 non-fast-forward를 거부하므로 ff-only가 구조적으로 보장된다(`--force` 안 씀).
   판정 4가지 — 일치=무동작 / 대상이 앞섬(개발 중인 dev)=건드리지 않음 / 갈라짐=보고만(rc 1) /
-  뒤처짐=ff 전파. 대상은 `PROMOTE_TARGETS`(기본 `dev Design notion-migration stats`).
+  뒤처짐=ff 전파. 대상은 `PROMOTE_TARGETS`(기본 `dev notion-migration stats` — Design 브랜치는 2026-12-14 삭제됨).
   ⚠ 문서와 옛 스크립트가 대상으로 적어온 **QA는 원격에 존재한 적이 없어** 뺐다. 없는 브랜치는
   조용히 넘기지 않고 실패로 보고한다. 검증은 `tests/test_promote.py`(임시 로컬 git 레포).
 

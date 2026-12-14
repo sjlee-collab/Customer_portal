@@ -24,7 +24,7 @@
 set -uo pipefail
 REPO="${PROMOTE_REPO:-$(cd "$(dirname "$0")/../.." && pwd)}"
 REMOTE="${PROMOTE_REMOTE:-origin}"
-TARGETS="${PROMOTE_TARGETS:-dev Design notion-migration stats}"
+TARGETS="${PROMOTE_TARGETS:-dev notion-migration stats}"
 SOURCE="${PROMOTE_SOURCE:-main}"
 DRY=0
 for a in "$@"; do
