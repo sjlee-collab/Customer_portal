@@ -19,7 +19,7 @@
 |---|---|
 | `bash scripts/harness/run-regression.sh [스위트…]` | 회귀 실행 — 인자 없으면 전체(알림무관 스위트는 병렬), 인자 주면 그것만(예: `run-regression.sh auth stats`). L2 정적 스모크가 첫 단계 |
 | `bash scripts/harness/deploy-fn.sh <fn> [--dry-run\|--force]` | 안전 재배포(drift 진단→**파괴적 drift면 차단**→백업→배포→스모크). fn: `api-layer\|data-api\|public-inquiry\|send-email\|storage-api\|jwt-authorizer\|notify-handler`. **배포본에만 있는 줄이 사라지면 종료코드 3으로 중단** — 운영 핫픽스를 옛 코드로 덮는 사고(R4) 차단. 순수 추가/동일이면 그냥 진행한다. `--dry-run`은 판정만, `--force`는 경고 후 강행. 배포 직전 직전본을 `~/portal-deploy-backup/`에 남기고(함수당 10개) 스모크 실패 시 되돌리는 명령을 출력. 스모크는 **방금 배포한 그 함수**를 때린다(`lib/fnsmoke.py` — 예전엔 api-layer 외 전부 data-api만 봐서 5개 함수에서 무의미했다) |
-| `bash scripts/harness/promote.sh [--dry-run]` | main → dev/Design/notion-migration/stats **ff-only 전파** + SHA 검증. **워크트리 불필요** — 원격 ref를 직접 밀어(`git push origin <main SHA>:refs/heads/<대상>`) 서버가 non-fast-forward를 거부한다. 판정 4가지: 일치=무동작 / 대상이 앞섬(개발 중인 dev 등)=건드리지 않음 / 갈라짐=보고만(rc 1) / 뒤처짐=ff 전파. 대상은 `PROMOTE_TARGETS`로 변경. ⚠ 예전 문서의 **QA는 원격에 존재한 적이 없어 목록에서 뺐다** |
+| `bash scripts/harness/promote.sh [--dry-run]` | main → dev/notion-migration/stats **ff-only 전파** + SHA 검증. **워크트리 불필요** — 원격 ref를 직접 밀어(`git push origin <main SHA>:refs/heads/<대상>`) 서버가 non-fast-forward를 거부한다. 판정 4가지: 일치=무동작 / 대상이 앞섬(개발 중인 dev 등)=건드리지 않음 / 갈라짐=보고만(rc 1) / 뒤처짐=ff 전파. 대상은 `PROMOTE_TARGETS`로 변경. ⚠ 예전 문서의 **QA는 원격에 존재한 적이 없어 목록에서 뺐다** |
 | `bash scripts/harness/guard-commit.sh [파일…]` | 커밋 전 clobber 점검(origin 최신·의도 파일만) |
 | `bash scripts/harness/email-safe.sh on\|off\|status` | 운영 상태 리셋(잔여 리다이렉트/태그 env 제거). 테스트 격리는 자동 — **메일=temail() 싱크 수신자**, **슬랙=`[테스트]` 제목/기업명 자동 라우팅**(SLACK_WEBHOOK_TEST). status로 현재 env 확인 |
 | `bash scripts/harness/apigw-route.sh list\|add "METHOD /path"` | API GW 라우트 조회/추가 |

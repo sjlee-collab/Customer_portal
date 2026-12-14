@@ -117,7 +117,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 | `bash scripts/harness/run-regression.sh` | 회귀 스위트 전체(권한/격리·요청삭제·고객 전 기능) |
 | `bash scripts/harness/deploy-fn.sh <fn>` | Lambda 안전 재배포(drift 진단→배포→스모크). api-layer 소스 4개 동봉 문제를 자동 처리 |
 | `bash scripts/harness/guard-commit.sh [파일…]` | 커밋 전 clobber 점검 — 병렬 세션 변경이 섞였는지 확인 |
-| `bash scripts/harness/promote.sh` | main → dev/Design/QA ff 전파 + SHA 일치 검증 |
+| `bash scripts/harness/promote.sh` | main → dev/notion-migration/stats ff 전파 + SHA 일치 검증 |
 | `bash scripts/harness/email-safe.sh on\|off\|status` | 운영 상태 리셋(잔여 리다이렉트/태그 env 제거). 테스트 격리는 자동 — **메일=temail() 싱크 수신자**, **슬랙=`[테스트]` 제목/기업명 자동 라우팅**(`SLACK_WEBHOOK_TEST`) |
 | `bash scripts/harness/sweep.sh [--delete]` | `[테스트]` 라벨 잔여 데이터 청소 |
 | `bash scripts/harness/infra-snapshot.sh [--check]` | 인프라 구성 스냅샷 — 콘솔에만 있는 설정(Lambda env·API GW 라우트·Amplify 리라이트·스케줄·S3·IAM)을 `infra/snapshot/*.json`으로 덤프. `--check`는 지난 스냅샷과 달라지면 종료코드 1 |
